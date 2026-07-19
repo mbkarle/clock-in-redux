@@ -101,7 +101,7 @@ export function QualityPicker({
 
       <div className="flex items-baseline justify-between text-[11px] text-foreground-muted">
         <span>Scattered</span>
-        <span className="font-mono opacity-70">1–9 · 0 = 10</span>
+        <span className="font-mono opacity-70">Hotkeys: 1–9 · 0 = 10</span>
         <span>Locked in</span>
       </div>
     </fieldset>

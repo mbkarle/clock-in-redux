@@ -5,38 +5,38 @@
  * token here, so alternate schemes become a matter of restating this block.
  */
 :root {
-  --background: #fff6ee;
+  --background: #f2f9ff;
   --surface: #ffffff;
-  --surface-muted: #fff0e2;
-  --border: #f2cfb4;
-  --foreground: #43291d;
-  --foreground-muted: #8a6a58;
+  --surface-muted: #e9f4fd;
+  --border: #c2dff4;
+  --foreground: #21384c;
+  --foreground-muted: #64839b;
 
-  --accent: #ff9e78;
-  --accent-soft: #ffdcc6;
+  --accent: #ffd76b;
+  --accent-soft: #fff0c0;
   /* Text and icons drawn on top of --accent. */
-  --on-accent: #4a2213;
+  --on-accent: #4a3a08;
 
   /* The two blooms of color washed behind the page. */
-  --wash-a: #ffd0a0;
-  --wash-b: #ffc0d4;
+  --wash-a: #b8e4ff;
+  --wash-b: #ffe9a5;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #2a1a14;
-    --surface: #3b2721;
-    --surface-muted: #482f27;
-    --border: #5a3c31;
-    --foreground: #ffeee3;
-    --foreground-muted: #cba894;
+    --background: #101c2e;
+    --surface: #1c2a42;
+    --surface-muted: #24344f;
+    --border: #35486a;
+    --foreground: #eaf3ff;
+    --foreground-muted: #9cb5cf;
 
-    --accent: #ffae87;
-    --accent-soft: #6d4233;
-    --on-accent: #3a1d10;
+    --accent: #ffd97d;
+    --accent-soft: #2f4562;
+    --on-accent: #2c2205;
 
-    --wash-a: #8f4c2e;
-    --wash-b: #7d3b52;
+    --wash-a: #1f5480;
+    --wash-b: #6d5c22;
   }
 }
 
