@@ -1,0 +1,100 @@
+.circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(20rem, 78vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      color-mix(in srgb, var(--accent-soft) 55%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 20px 60px -20px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition:
+    box-shadow 300ms ease,
+    transform 200ms ease;
+  cursor: pointer;
+}
+
+.circle:hover {
+  transform: translateY(-2px);
+}
+
+.circle:active {
+  transform: scale(0.985);
+}
+
+/* The glow breathes while time is accruing. */
+.running {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.paused {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent),
+    0 12px 40px -24px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent),
+      0 20px 60px -18px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent),
+      0 26px 90px -14px color-mix(in srgb, var(--accent-warm) 75%, transparent);
+  }
+}
+
+/* Sweeps the ring once per minute, a quiet sign the clock is alive. */
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ringTrack {
+  fill: none;
+  stroke: color-mix(in srgb, var(--border) 80%, transparent);
+  stroke-width: 1.5;
+}
+
+.ringProgress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 120ms linear;
+}
+
+.readout {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.25rem, 11vw, 3.25rem);
+  letter-spacing: 0.02em;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running {
+    animation: none;
+  }
+  .circle:hover,
+  .circle:active {
+    transform: none;
+  }
+}
