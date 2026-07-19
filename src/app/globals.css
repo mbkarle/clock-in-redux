@@ -1,33 +1,42 @@
 @import "tailwindcss";
 
+/*
+ * The default theme: warm, bright, and soft. Every color the UI uses is a
+ * token here, so alternate schemes become a matter of restating this block.
+ */
 :root {
-  --background: #f7f5ff;
+  --background: #fff6ee;
   --surface: #ffffff;
-  --surface-muted: #f2effc;
-  --border: #e4defa;
-  --foreground: #241f36;
-  --foreground-muted: #6d6689;
+  --surface-muted: #fff0e2;
+  --border: #f2cfb4;
+  --foreground: #43291d;
+  --foreground-muted: #8a6a58;
 
-  /* Pastel accents drive the timer glow and the quality scale. */
-  --accent: #8f7ff0;
-  --accent-soft: #d8d1ff;
-  --accent-warm: #f5b8d8;
-  --accent-cool: #9fd8f0;
+  --accent: #ff9e78;
+  --accent-soft: #ffdcc6;
+  /* Text and icons drawn on top of --accent. */
+  --on-accent: #4a2213;
+
+  /* The two blooms of color washed behind the page. */
+  --wash-a: #ffd0a0;
+  --wash-b: #ffc0d4;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0e0b1a;
-    --surface: #171331;
-    --surface-muted: #1e1940;
-    --border: #2c2555;
-    --foreground: #f0ecff;
-    --foreground-muted: #a49dc7;
+    --background: #2a1a14;
+    --surface: #3b2721;
+    --surface-muted: #482f27;
+    --border: #5a3c31;
+    --foreground: #ffeee3;
+    --foreground-muted: #cba894;
 
-    --accent: #b3a6ff;
-    --accent-soft: #4a3f8f;
-    --accent-warm: #f0a6cd;
-    --accent-cool: #8ecdea;
+    --accent: #ffae87;
+    --accent-soft: #6d4233;
+    --on-accent: #3a1d10;
+
+    --wash-a: #8f4c2e;
+    --wash-b: #7d3b52;
   }
 }
 
@@ -40,8 +49,7 @@
   --color-foreground-muted: var(--foreground-muted);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-accent-warm: var(--accent-warm);
-  --color-accent-cool: var(--accent-cool);
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -62,13 +70,13 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(
-      60vw 60vw at 15% 0%,
-      color-mix(in srgb, var(--accent-cool) 28%, transparent),
+      65vw 65vw at 12% -5%,
+      color-mix(in srgb, var(--wash-a) 55%, transparent),
       transparent 70%
     ),
     radial-gradient(
-      50vw 50vw at 85% 20%,
-      color-mix(in srgb, var(--accent-warm) 24%, transparent),
+      55vw 55vw at 88% 15%,
+      color-mix(in srgb, var(--wash-b) 45%, transparent),
       transparent 70%
     );
 }

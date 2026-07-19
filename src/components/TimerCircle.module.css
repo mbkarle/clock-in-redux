@@ -5,17 +5,22 @@
   width: min(20rem, 78vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 2px solid color-mix(in srgb, var(--accent) 35%, var(--surface));
   background:
     radial-gradient(
-      circle at 50% 35%,
-      color-mix(in srgb, var(--accent-soft) 55%, transparent),
-      transparent 70%
+      circle at 50% 22%,
+      color-mix(in srgb, var(--surface) 92%, transparent),
+      transparent 60%
     ),
-    var(--surface);
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--accent-soft) 95%, transparent),
+      color-mix(in srgb, var(--wash-b) 55%, var(--surface))
+    );
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent),
-    0 20px 60px -20px color-mix(in srgb, var(--accent) 55%, transparent);
+    inset 0 2px 12px color-mix(in srgb, #fff 60%, transparent),
+    0 0 0 8px color-mix(in srgb, var(--accent) 8%, transparent),
+    0 18px 50px -18px color-mix(in srgb, var(--accent) 70%, transparent);
   transition:
     box-shadow 300ms ease,
     transform 200ms ease;
@@ -37,21 +42,24 @@
 
 .paused {
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent),
-    0 12px 40px -24px color-mix(in srgb, var(--accent) 40%, transparent);
+    inset 0 2px 12px color-mix(in srgb, #fff 40%, transparent),
+    0 0 0 6px color-mix(in srgb, var(--accent) 5%, transparent),
+    0 12px 36px -22px color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 @keyframes breathe {
   0%,
   100% {
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent),
-      0 20px 60px -18px color-mix(in srgb, var(--accent) 60%, transparent);
+      inset 0 2px 12px color-mix(in srgb, #fff 60%, transparent),
+      0 0 0 8px color-mix(in srgb, var(--accent) 10%, transparent),
+      0 18px 55px -16px color-mix(in srgb, var(--accent) 75%, transparent);
   }
   50% {
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent),
-      0 26px 90px -14px color-mix(in srgb, var(--accent-warm) 75%, transparent);
+      inset 0 2px 14px color-mix(in srgb, #fff 75%, transparent),
+      0 0 0 14px color-mix(in srgb, var(--accent) 14%, transparent),
+      0 24px 80px -12px color-mix(in srgb, var(--wash-b) 85%, transparent);
   }
 }
 
@@ -65,21 +73,23 @@
 
 .ringTrack {
   fill: none;
-  stroke: color-mix(in srgb, var(--border) 80%, transparent);
-  stroke-width: 1.5;
+  stroke: color-mix(in srgb, var(--accent) 18%, transparent);
+  stroke-width: 2;
 }
 
 .ringProgress {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 2.5;
+  stroke-width: 3.5;
   stroke-linecap: round;
   transition: stroke-dashoffset 120ms linear;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 70%, transparent));
 }
 
 .readout {
   font-variant-numeric: tabular-nums;
   font-size: clamp(2.25rem, 11vw, 3.25rem);
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 

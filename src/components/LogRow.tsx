@@ -14,9 +14,9 @@ export function LogRow({ log, onRemove }: LogRowProps) {
   const color = qualityColor(log.quality);
 
   return (
-    <li className="group flex items-center gap-3 rounded-2xl border border-border bg-surface/70 px-4 py-3 transition-colors hover:border-accent/50">
+    <li className="group flex items-center gap-3 rounded-3xl border border-border bg-surface/80 px-4 py-3 transition-colors hover:border-accent">
       <span
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-on-accent"
         style={{ background: color, boxShadow: `0 4px 14px -6px ${color}` }}
         title={`Quality ${log.quality} of 10`}
       >

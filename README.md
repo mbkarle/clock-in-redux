@@ -22,8 +22,10 @@ npm run dev
 | `R`     | Reset the timer    |
 | `Esc`   | Dismiss the dialog |
 
-Within the log dialog, arrow keys move across the quality scale and `Enter`
-saves.
+In the log dialog, the quality scale takes `1`–`9` directly and `0` for 10 —
+the rating convention that keeps every score one keystroke away with no wait to
+disambiguate `1` from `10`. `Backspace` reaches 0, arrows step by one, and
+`Enter` saves.
 
 ## Layout
 
@@ -34,3 +36,7 @@ saves.
   server.
 - `src/hooks/` — `useTimer`, `useLogs`, `useHotkeys`.
 - `src/components/` — presentational pieces, composed by `ClockIn`.
+
+Every color is a token in the `:root` block of `globals.css`, so an alternate
+scheme is a matter of restating that block. `quality.ts` derives the 0–10 scale
+procedurally rather than listing swatches, so it travels with the theme.
